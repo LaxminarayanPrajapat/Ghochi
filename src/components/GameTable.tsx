@@ -140,7 +140,11 @@ const SeatBadge: React.FC<{
           >
             {player.name}
           </span>
-          {isHost && <Crown size={12} color="#fbbf24" title="Host" />}
+          {isHost && (
+            <span title="Host" style={{ display: 'inline-flex' }}>
+              <Crown size={12} color="#fbbf24" />
+            </span>
+          )}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -161,7 +165,9 @@ const SeatBadge: React.FC<{
             </span>
           )}
           {!player.isBot && !player.connected && (
-            <WifiOff size={12} color="#fb7185" title="Disconnected" />
+            <span title="Disconnected" style={{ display: 'inline-flex' }}>
+              <WifiOff size={12} color="#fb7185" />
+            </span>
           )}
         </div>
       </div>

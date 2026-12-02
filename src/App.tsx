@@ -5,11 +5,12 @@ import {
   createInitialGameState,
   placeBid,
   playCard,
+  resetForRematch,
   startNewRound,
   toClientGameView,
 } from '@shared/gameEngine';
 import { chooseBotBid, chooseBotCard } from '@shared/botAI';
-import { ClientGameView, GameState, PlayerState } from '@shared/types';
+import { ClientGameView, GameState } from '@shared/types';
 import { LobbyScreen } from './components/LobbyScreen';
 import { GameTable } from './components/GameTable';
 import { RulebookModal } from './components/RulebookModal';
@@ -326,23 +327,7 @@ export const App: React.FC = () => {
       if (soloState.phase === 'round_end') {
         setSoloState(startNewRound(soloState));
       } else if (soloState.phase === 'game_over') {
-        const resetPlayers = soloState.players.map((p) => ({
-          ...p,
-          hand: [],
-          bid: null,
-          tricksWon: 0,
-          totalScore: 0,
-        })) as [PlayerState, PlayerState, PlayerState, PlayerState];
-        setSoloState(
-          startNewRound({
-            ...soloState,
-            roundNumber: 0,
-            dealerIndex: 3,
-            roundHistory: [],
-            winnerIndices: [],
-            players: resetPlayers,
-          }),
-        );
+        setSoloState(resetForRematch(soloState));
       }
     }
   };

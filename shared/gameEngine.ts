@@ -177,18 +177,21 @@ export function createInitialGameState(params: {
     throw new Error('Ghochi strictly requires 4 players.');
   }
 
-  const playerStates = params.players.map((p, index) => ({
-    seatIndex: index as SeatIndex,
-    id: p.id,
-    name: p.name,
-    isBot: p.isBot,
-    connected: p.connected ?? true,
-    ready: p.isBot,
-    hand: [],
-    bid: null,
-    tricksWon: 0,
-    totalScore: 0,
-  })) as [PlayerState, PlayerState, PlayerState, PlayerState];
+  const playerStates = [0, 1, 2, 3].map((index) => {
+    const p = params.players[index];
+    return {
+      seatIndex: index as SeatIndex,
+      id: p.id,
+      name: p.name,
+      isBot: p.isBot,
+      connected: p.connected ?? true,
+      ready: p.isBot,
+      hand: [],
+      bid: null,
+      tricksWon: 0,
+      totalScore: 0,
+    };
+  }) as unknown as [PlayerState, PlayerState, PlayerState, PlayerState];
 
   return {
     roomCode: params.roomCode,
@@ -444,4 +447,26 @@ export function toClientGameView(
     targetScore: state.targetScore,
     hostSeatIndex,
   };
+}
+
+export function resetForRematch(state: GameState, rng: () => number = Math.random): GameState {
+  const resetPlayers = state.players.map((p) => ({
+    ...p,
+    hand: [],
+    bid: null,
+    tricksWon: 0,
+    totalScore: 0,
+  })) as unknown as [PlayerState, PlayerState, PlayerState, PlayerState];
+
+  return startNewRound(
+    {
+      ...state,
+      roundNumber: 0,
+      dealerIndex: 3,
+      roundHistory: [],
+      winnerIndices: [],
+      players: resetPlayers,
+    },
+    rng,
+  );
 }

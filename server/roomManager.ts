@@ -4,6 +4,7 @@ import {
   createInitialGameState,
   placeBid,
   playCard,
+  resetForRematch,
   startNewRound,
   toClientGameView,
 } from '../shared/gameEngine.js';
@@ -303,21 +304,7 @@ export class RoomManager {
       this.onBroadcast(room);
       this.scheduleAutomationIfNeeded(room);
     } else if (room.state.phase === 'game_over') {
-      const resetPlayers = room.state.players.map((p) => ({
-        ...p,
-        hand: [],
-        bid: null,
-        tricksWon: 0,
-        totalScore: 0,
-      })) as [PlayerState, PlayerState, PlayerState, PlayerState];
-      room.state = startNewRound({
-        ...room.state,
-        roundNumber: 0,
-        dealerIndex: 3,
-        roundHistory: [],
-        winnerIndices: [],
-        players: resetPlayers,
-      });
+      room.state = resetForRematch(room.state);
       this.onBroadcast(room);
       this.scheduleAutomationIfNeeded(room);
     }

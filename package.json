@@ -9,7 +9,7 @@
     "dev:client": "vite",
     "build": "vite build && tsc -p tsconfig.server.json",
     "start": "node dist-server/server/index.js",
-    "test": "tsx --test tests/gameEngine.test.ts tests/botAI.test.ts"
+    "test": "tsx --test tests/gameEngine.test.ts tests/botAI.test.ts tests/roomManager.test.ts"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.3",
