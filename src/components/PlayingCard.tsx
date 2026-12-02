@@ -68,6 +68,13 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
     .filter(Boolean)
     .join(' ');
 
+  const cornerStyle: React.CSSProperties = {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    lineHeight: 1,
+  };
+
   return (
     <button
       type="button"
@@ -81,7 +88,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
       }}
     >
       {/* Top-left corner */}
-      <div className="flex flex-col items-center leading-none self-start">
+      <div style={{ ...cornerStyle, alignSelf: 'flex-start' }}>
         <span
           style={{
             fontSize: compact ? '0.9rem' : '1rem',
@@ -96,8 +103,11 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
 
       {/* Center pip */}
       <div
-        className="self-center flex items-center justify-center"
         style={{
+          alignSelf: 'center',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           fontSize: compact ? '1.65rem' : '1.95rem',
           textShadow: meta.glow,
           lineHeight: 1,
@@ -107,7 +117,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
       </div>
 
       {/* Bottom-right corner */}
-      <div className="flex flex-col items-center leading-none self-end rotate-180">
+      <div style={{ ...cornerStyle, alignSelf: 'flex-end', transform: 'rotate(180deg)' }}>
         <span
           style={{
             fontSize: compact ? '0.9rem' : '1rem',
