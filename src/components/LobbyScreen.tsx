@@ -38,21 +38,21 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
       }}
     >
       <div style={{ width: '100%', maxWidth: '880px' }}>
-        {/* Header Hero */}
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+        {/* Classic Parlor Header */}
+        <div style={{ textAlign: 'center', marginBottom: '26px' }}>
           <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              padding: '6px 14px',
+              padding: '6px 16px',
               borderRadius: '999px',
-              background: 'rgba(34, 211, 238, 0.1)',
-              border: '1px solid rgba(34, 211, 238, 0.35)',
-              color: '#22d3ee',
-              fontSize: '0.8rem',
+              background: 'rgba(13, 74, 43, 0.72)',
+              border: '1px solid rgba(229, 190, 83, 0.45)',
+              color: '#f6df96',
+              fontSize: '0.78rem',
               fontWeight: 700,
-              letterSpacing: '0.08em',
+              letterSpacing: '0.1em',
               marginBottom: '14px',
             }}
           >
@@ -62,39 +62,47 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
           <h1
             className="font-display"
             style={{
-              fontSize: 'clamp(2.4rem, 6vw, 4rem)',
+              fontSize: 'clamp(2.5rem, 6vw, 4.1rem)',
               fontWeight: 800,
-              letterSpacing: '0.12em',
-              background: 'linear-gradient(135deg, #f8fafc 0%, #22d3ee 52%, #a855f7 100%)',
+              letterSpacing: '0.14em',
+              background: 'linear-gradient(180deg, #fff6dc 0%, #e5be53 62%, #b58522 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
+              textShadow: '0 6px 24px rgba(0, 0, 0, 0.5)',
               marginBottom: '10px',
             }}
           >
             GHOCHI
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '1.02rem', maxWidth: '560px', margin: '0 auto' }}>
-            Predict your exact tricks (2–13), climb every suit, unleash Spades to ruin rivals, and claim 360 points first.
+          <p style={{ color: '#cbbba0', fontSize: '1.02rem', maxWidth: '560px', margin: '0 auto' }}>
+            Predict your exact tricks (2–13), climb every suit, trump with Spades, and reach 360 points first at the emerald table.
           </p>
         </div>
 
-        {/* Main Lounge Card */}
-        <div className="neon-panel" style={{ borderRadius: '24px', padding: '26px' }}>
+        {/* Main Wooden & Felt Card Board Panel */}
+        <div
+          className="neon-panel"
+          style={{
+            borderRadius: '22px',
+            padding: '26px',
+            border: '2px solid rgba(212, 175, 55, 0.35)',
+          }}
+        >
           {/* Player Name Input */}
           <div style={{ marginBottom: '22px' }}>
             <label
               htmlFor="player-name"
               style={{
                 display: 'block',
-                fontSize: '0.8rem',
+                fontSize: '0.78rem',
                 fontWeight: 700,
                 textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: '#94a3b8',
+                letterSpacing: '0.1em',
+                color: '#e5be53',
                 marginBottom: '8px',
               }}
             >
-              Your Seat Name
+              Player Name
             </label>
             <input
               id="player-name"
@@ -106,10 +114,10 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
               style={{
                 width: '100%',
                 padding: '12px 16px',
-                borderRadius: '12px',
-                background: 'rgba(9, 13, 24, 0.85)',
-                border: '1px solid rgba(148, 163, 184, 0.28)',
-                color: '#f8fafc',
+                borderRadius: '10px',
+                background: 'rgba(15, 9, 6, 0.85)',
+                border: '1px solid rgba(212, 175, 55, 0.32)',
+                color: '#faf5e8',
                 fontSize: '1rem',
                 fontWeight: 600,
                 outline: 'none',
@@ -122,10 +130,10 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
               style={{
                 marginBottom: '18px',
                 padding: '10px 14px',
-                borderRadius: '12px',
-                background: 'rgba(251, 113, 133, 0.14)',
-                border: '1px solid rgba(251, 113, 133, 0.45)',
-                color: '#fecdd3',
+                borderRadius: '10px',
+                background: 'rgba(185, 28, 28, 0.2)',
+                border: '1px solid rgba(248, 113, 113, 0.45)',
+                color: '#fecaca',
                 fontSize: '0.9rem',
               }}
             >
@@ -133,7 +141,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
             </div>
           )}
 
-          {/* Two Mode Columns */}
+          {/* Two Mode Cards */}
           <div
             style={{
               display: 'grid',
@@ -144,10 +152,10 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
             {/* Mode 1: Solo vs Bots */}
             <div
               style={{
-                background: 'rgba(15, 23, 42, 0.65)',
-                borderRadius: '18px',
+                background: 'radial-gradient(circle at top, rgba(17, 88, 52, 0.45), rgba(14, 38, 25, 0.72))',
+                borderRadius: '16px',
                 padding: '20px',
-                border: '1px solid rgba(34, 211, 238, 0.25)',
+                border: '1px solid rgba(212, 175, 55, 0.3)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -161,22 +169,23 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                       width: 38,
                       height: 38,
                       borderRadius: '10px',
-                      background: 'rgba(34, 211, 238, 0.14)',
+                      background: 'rgba(229, 190, 83, 0.14)',
+                      border: '1px solid rgba(229, 190, 83, 0.35)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#22d3ee',
+                      color: '#f6df96',
                     }}
                   >
                     <Bot size={20} />
                   </div>
                   <div>
-                    <h2 style={{ fontSize: '1.1rem', fontWeight: 700 }}>Single Player vs Bots</h2>
-                    <span style={{ fontSize: '0.78rem', color: '#22d3ee', fontWeight: 600 }}>Instant Offline Table</span>
+                    <h2 style={{ fontSize: '1.08rem', fontWeight: 700 }}>Single Player vs Bots</h2>
+                    <span style={{ fontSize: '0.78rem', color: '#e5be53', fontWeight: 600 }}>Classic Offline Table</span>
                   </div>
                 </div>
-                <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: 1.5 }}>
-                  Face 3 tactical AI opponents (Viper, Nova &amp; Cipher) who bid smartly, climb suits, and trump with Spades.
+                <p style={{ color: '#cbbba0', fontSize: '0.88rem', lineHeight: 1.5 }}>
+                  Play against 3 smart bot opponents (Viper, Nova &amp; Cipher) following every traditional Ghochi rule.
                 </p>
               </div>
 
@@ -193,10 +202,10 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
             {/* Mode 2: 4-Player Online */}
             <div
               style={{
-                background: 'rgba(15, 23, 42, 0.65)',
-                borderRadius: '18px',
+                background: 'radial-gradient(circle at top, rgba(48, 28, 17, 0.75), rgba(24, 14, 9, 0.85))',
+                borderRadius: '16px',
                 padding: '20px',
-                border: '1px solid rgba(168, 85, 247, 0.28)',
+                border: '1px solid rgba(212, 175, 55, 0.3)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -210,22 +219,23 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                       width: 38,
                       height: 38,
                       borderRadius: '10px',
-                      background: 'rgba(168, 85, 247, 0.16)',
+                      background: 'rgba(185, 28, 28, 0.2)',
+                      border: '1px solid rgba(229, 190, 83, 0.32)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#c084fc',
+                      color: '#f6df96',
                     }}
                   >
                     <Users size={20} />
                   </div>
                   <div>
-                    <h2 style={{ fontSize: '1.1rem', fontWeight: 700 }}>4 Players Online</h2>
-                    <span style={{ fontSize: '0.78rem', color: '#c084fc', fontWeight: 600 }}>Live Multiplayer Room</span>
+                    <h2 style={{ fontSize: '1.08rem', fontWeight: 700 }}>4 Players Online</h2>
+                    <span style={{ fontSize: '0.78rem', color: '#e5be53', fontWeight: 600 }}>Private Multiplayer Room</span>
                   </div>
                 </div>
-                <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: 1.5 }}>
-                  Create a private 4-seat table and share the room code or invite link with friends.
+                <p style={{ color: '#cbbba0', fontSize: '0.88rem', lineHeight: 1.5 }}>
+                  Create a 4-seat parlor table and share the room code or invite link with friends.
                 </p>
               </div>
 
@@ -241,7 +251,9 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
-                    background: 'linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)',
+                    background: 'linear-gradient(180deg, #1b7a48 0%, #0f4e2d 100%)',
+                    color: '#faf5e8',
+                    borderColor: 'rgba(229, 190, 83, 0.65)',
                   }}
                 >
                   <Plus size={17} /> {connecting ? 'Connecting...' : 'Create Online Room'}
@@ -259,9 +271,9 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                       minWidth: 0,
                       padding: '10px 12px',
                       borderRadius: '10px',
-                      background: 'rgba(9, 13, 24, 0.85)',
-                      border: '1px solid rgba(148, 163, 184, 0.25)',
-                      color: '#f8fafc',
+                      background: 'rgba(15, 9, 6, 0.85)',
+                      border: '1px solid rgba(212, 175, 55, 0.3)',
+                      color: '#faf5e8',
                       fontWeight: 700,
                       letterSpacing: '0.1em',
                       textTransform: 'uppercase',
@@ -287,7 +299,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
             style={{
               marginTop: '20px',
               paddingTop: '16px',
-              borderTop: '1px solid rgba(148, 163, 184, 0.14)',
+              borderTop: '1px solid rgba(212, 175, 55, 0.2)',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
@@ -295,9 +307,9 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
               gap: '10px',
             }}
           >
-            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', fontSize: '0.82rem', color: '#94a3b8' }}>
+            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', fontSize: '0.82rem', color: '#cbbba0' }}>
               <span>♠ Spades = Supreme Trump</span>
-              <span>↑ Must Climb Higher Card</span>
+              <span>♥ ♦ ♣ Must Climb Higher</span>
               <span>★ Perfect Bid = ×10</span>
               <span>✖ Missed Bid = ×-10</span>
             </div>
@@ -307,7 +319,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
               onClick={onOpenRules}
               style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem' }}
             >
-              <BookOpen size={15} color="#22d3ee" /> View Full Rules
+              <BookOpen size={15} color="#e5be53" /> View Full Rules
             </button>
           </div>
         </div>

@@ -15,30 +15,26 @@ interface PlayingCardProps {
 
 const SUIT_META: Record<
   Suit,
-  { symbol: string; color: string; glow: string; label: string }
+  { symbol: string; color: string; label: string }
 > = {
   spades: {
     symbol: '♠',
-    color: '#22d3ee',
-    glow: '0 0 10px rgba(34, 211, 238, 0.7)',
+    color: '#111827',
     label: 'Spades (Trump)',
   },
   hearts: {
     symbol: '♥',
-    color: '#fb7185',
-    glow: '0 0 10px rgba(251, 113, 133, 0.55)',
+    color: '#b91c1c',
     label: 'Hearts',
   },
   diamonds: {
     symbol: '♦',
-    color: '#fbbf24',
-    glow: '0 0 10px rgba(251, 191, 36, 0.5)',
+    color: '#b91c1c',
     label: 'Diamonds',
   },
   clubs: {
     symbol: '♣',
-    color: '#c084fc',
-    glow: '0 0 10px rgba(192, 132, 252, 0.55)',
+    color: '#111827',
     label: 'Clubs',
   },
 };
@@ -55,6 +51,8 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
 }) => {
   const meta = SUIT_META[card.suit];
   const rankLabel = formatRank(card.rank);
+  const isCourt = card.rank >= 11 && card.rank <= 13;
+  const isAceOfSpades = card.suit === 'spades' && card.rank === 14;
 
   const classNames = [
     'playing-card',
@@ -73,6 +71,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
     flexDirection: 'column',
     alignItems: 'center',
     lineHeight: 1,
+    zIndex: 1,
   };
 
   return (
@@ -87,47 +86,101 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
         color: meta.color,
       }}
     >
-      {/* Top-left corner */}
+      {/* Top-left corner index */}
       <div style={{ ...cornerStyle, alignSelf: 'flex-start' }}>
         <span
           style={{
-            fontSize: compact ? '0.9rem' : '1rem',
+            fontSize: compact ? '0.88rem' : '0.98rem',
             fontWeight: 800,
-            letterSpacing: '-0.03em',
+            letterSpacing: '-0.04em',
+            fontFamily: 'Georgia, serif',
           }}
         >
           {rankLabel}
         </span>
-        <span style={{ fontSize: compact ? '0.78rem' : '0.88rem' }}>{meta.symbol}</span>
+        <span style={{ fontSize: compact ? '0.76rem' : '0.86rem' }}>{meta.symbol}</span>
       </div>
 
-      {/* Center pip */}
+      {/* Center pip / court crest */}
       <div
         style={{
           alignSelf: 'center',
           display: 'flex',
+          flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          fontSize: compact ? '1.65rem' : '1.95rem',
-          textShadow: meta.glow,
           lineHeight: 1,
+          zIndex: 1,
         }}
       >
-        {meta.symbol}
+        {isAceOfSpades ? (
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: compact ? '34px' : '40px',
+              height: compact ? '34px' : '40px',
+              borderRadius: '999px',
+              border: '1.5px solid #b8942e',
+              background: 'radial-gradient(circle, rgba(212,175,55,0.14), transparent)',
+              fontSize: compact ? '1.65rem' : '1.95rem',
+            }}
+          >
+            ♠
+          </div>
+        ) : isCourt ? (
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: compact ? '3px 7px' : '4px 9px',
+              borderRadius: '5px',
+              border: `1px solid ${card.suit === 'hearts' || card.suit === 'diamonds' ? 'rgba(185,28,28,0.3)' : 'rgba(17,24,39,0.25)'}`,
+              background: 'rgba(212, 175, 55, 0.08)',
+            }}
+          >
+            <span
+              style={{
+                fontFamily: 'Cinzel, Georgia, serif',
+                fontWeight: 800,
+                fontSize: compact ? '0.95rem' : '1.15rem',
+                lineHeight: 1,
+              }}
+            >
+              {rankLabel}
+            </span>
+            <span style={{ fontSize: compact ? '0.8rem' : '0.95rem', marginTop: '1px' }}>
+              {meta.symbol}
+            </span>
+          </div>
+        ) : (
+          <span
+            style={{
+              fontSize: compact ? '1.75rem' : '2.1rem',
+            }}
+          >
+            {meta.symbol}
+          </span>
+        )}
       </div>
 
-      {/* Bottom-right corner */}
+      {/* Bottom-right corner index */}
       <div style={{ ...cornerStyle, alignSelf: 'flex-end', transform: 'rotate(180deg)' }}>
         <span
           style={{
-            fontSize: compact ? '0.9rem' : '1rem',
+            fontSize: compact ? '0.88rem' : '0.98rem',
             fontWeight: 800,
-            letterSpacing: '-0.03em',
+            letterSpacing: '-0.04em',
+            fontFamily: 'Georgia, serif',
           }}
         >
           {rankLabel}
         </span>
-        <span style={{ fontSize: compact ? '0.78rem' : '0.88rem' }}>{meta.symbol}</span>
+        <span style={{ fontSize: compact ? '0.76rem' : '0.86rem' }}>{meta.symbol}</span>
       </div>
     </button>
   );

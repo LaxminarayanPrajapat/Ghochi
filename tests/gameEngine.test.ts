@@ -98,7 +98,7 @@ test('Rule 2: Must play higher card of led suit if available, else any lower car
   );
 });
 
-test('Rule 2 (strict): Even after a Spade trumps, a player with led suit must beat highest led card if able', () => {
+test('Rule 2 (trumped): Once a Spade trumps a non-Spade trick, any card of led suit is legal', () => {
   const hand = [c('hearts', 3), c('hearts', 10), c('clubs', 14)];
   const trick: PlayedCard[] = [
     { seatIndex: 0, card: c('hearts', 6) },
@@ -108,7 +108,7 @@ test('Rule 2 (strict): Even after a Spade trumps, a player with led suit must be
   const legal = getLegalCards(hand, trick);
   assert.deepEqual(
     legal.map((x) => x.id),
-    ['hearts-10'],
+    ['hearts-3', 'hearts-10'],
   );
 });
 

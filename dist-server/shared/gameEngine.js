@@ -68,8 +68,13 @@ export function getLegalCards(hand, currentTrick) {
     }
     const ledSuit = currentTrick[0].card.suit;
     const suitCards = hand.filter((c) => c.suit === ledSuit);
-    // Rule 2 (strict): if player holds the led suit, must beat highest card of led suit so far if able.
+    // Rule 2: if player holds the led suit, must beat highest card of led suit so far if able,
+    // unless a Spade has already trumped a non-Spade trick.
     if (suitCards.length > 0) {
+        const alreadyTrumped = ledSuit !== 'spades' && currentTrick.some((p) => p.card.suit === 'spades');
+        if (alreadyTrumped) {
+            return suitCards;
+        }
         const highestLedRank = Math.max(...currentTrick.filter((p) => p.card.suit === ledSuit).map((p) => p.card.rank));
         const higherSuitCards = suitCards.filter((c) => c.rank > highestLedRank);
         return higherSuitCards.length > 0 ? higherSuitCards : suitCards;
