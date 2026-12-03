@@ -75,7 +75,7 @@ export const RulebookModal: React.FC<RulebookModalProps> = ({ open, onClose }) =
             <strong style={{ color: '#faf5e8', display: 'block', marginBottom: '4px' }}>
               4. Over-Trumping with Higher Spades
             </strong>
-            If a previous player already trumped with a Spade (e.g., 7♠) and you are also void in the led suit, you <strong>must play a Spade higher than the highest Spade played so far</strong> if you have one; otherwise play a lower Spade.
+            If a previous player already trumped with a Spade (e.g., 7♠) and you are also void in the led suit, you <strong>must play a Spade higher than the highest Spade played so far</strong> if you have one; if you have no higher Spade, you may pass by playing any card.
           </div>
 
           <div style={{ background: 'rgba(15, 9, 6, 0.7)', padding: '12px 14px', borderRadius: '10px', borderLeft: '3px solid #f59e0b' }}>

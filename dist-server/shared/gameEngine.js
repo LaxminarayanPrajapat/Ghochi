@@ -89,7 +89,7 @@ export function getLegalCards(hand, currentTrick) {
             }
             const highestSpadeRank = Math.max(...spadesInTrick.map((p) => p.card.rank));
             const higherSpades = spadeCards.filter((c) => c.rank > highestSpadeRank);
-            return higherSpades.length > 0 ? higherSpades : spadeCards;
+            return higherSpades.length > 0 ? higherSpades : hand;
         }
     }
     // Void in both led suit and Spades: any card may be discarded.

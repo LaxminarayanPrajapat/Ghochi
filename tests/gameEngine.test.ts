@@ -123,7 +123,7 @@ test('Rule 3: Void in led suit forces playing a Spade if available', () => {
   );
 });
 
-test('Rule 4: Void in led suit when Spade already played forces higher Spade if available, else lower Spade', () => {
+test('Rule 4: Void in led suit when Spade already played forces higher Spade if available, else pass with any card', () => {
   const hand = [c('diamonds', 14), c('spades', 4), c('spades', 10), c('spades', 12)];
   const trick: PlayedCard[] = [
     { seatIndex: 0, card: c('hearts', 6) },
@@ -136,15 +136,15 @@ test('Rule 4: Void in led suit when Spade already played forces higher Spade if 
     ['spades-10', 'spades-12'],
   );
 
-  // When Ace of spades already played, player with 4, 10, Q of spades can play any of those spades
+  // When Ace of spades already played, player has no higher spade -> can pass with any card in hand
   const trickAceSpade: PlayedCard[] = [
     { seatIndex: 0, card: c('hearts', 6) },
     { seatIndex: 1, card: c('spades', 14) },
   ];
-  const legalLower = getLegalCards(hand, trickAceSpade);
+  const legalPass = getLegalCards(hand, trickAceSpade);
   assert.deepEqual(
-    legalLower.map((x) => x.id),
-    ['spades-4', 'spades-10', 'spades-12'],
+    legalPass.map((x) => x.id),
+    ['diamonds-14', 'spades-4', 'spades-10', 'spades-12'],
   );
 });
 

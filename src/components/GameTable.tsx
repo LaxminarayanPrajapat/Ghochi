@@ -95,7 +95,7 @@ function getRuleHint(game: ClientGameView): string {
     if (hasHigherSpade) {
       return `Rule 4: Must play ♠ higher than ${formatRank(highestSpade as never)}♠.`;
     }
-    return `No ♠ higher than ${formatRank(highestSpade as never)}♠ — play any ♠.`;
+    return `No ♠ higher than ${formatRank(highestSpade as never)}♠ — pass by playing any card.`;
   }
 
   return `Void in ${ledSym} and ♠ — play any card.`;
