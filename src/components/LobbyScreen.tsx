@@ -27,19 +27,10 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
   const [roomInput, setRoomInput] = useState(initialRoomCode);
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '24px 16px',
-      }}
-    >
+    <div className="lobby-shell">
       <div style={{ width: '100%', maxWidth: '880px' }}>
         {/* Classic Parlor Header */}
-        <div style={{ textAlign: 'center', marginBottom: '26px' }}>
+        <div className="lobby-hero" style={{ textAlign: 'center', marginBottom: '26px' }}>
           <div
             style={{
               display: 'inline-flex',
@@ -80,14 +71,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
         </div>
 
         {/* Main Wooden & Felt Card Board Panel */}
-        <div
-          className="neon-panel"
-          style={{
-            borderRadius: '22px',
-            padding: '26px',
-            border: '2px solid rgba(212, 175, 55, 0.35)',
-          }}
-        >
+        <div className="neon-panel lobby-panel">
           {/* Player Name Input */}
           <div style={{ marginBottom: '22px' }}>
             <label

@@ -48,8 +48,8 @@ const QUICK_REACTIONS = ['♠️ Ruined!', '👏 Nice!', '🔥 Clutch!', '😅 O
 function getRuleHint(game: ClientGameView): string {
   if (game.phase === 'bidding') {
     return game.currentTurn === game.mySeatIndex
-      ? 'Predict your tricks (2–13). Your bid is disclosed to all players.'
-      : `Waiting for ${game.players[game.currentTurn].name} to predict their score...`;
+      ? 'Predict your tricks (2–13). Disclosed to all players.'
+      : `Waiting for ${game.players[game.currentTurn].name} to predict...`;
   }
   if (game.phase === 'trick_end' && game.lastCompletedTrick) {
     const winner = game.players[game.lastCompletedTrick.winnerIndex];
@@ -113,30 +113,26 @@ const SeatBadge: React.FC<{
 
   return (
     <div
-      className={`neon-panel ${isActive ? 'active-turn-ring' : ''}`}
+      className={`neon-panel seat-badge ${compact ? 'compact' : ''} ${isActive ? 'active-turn-ring' : ''}`}
       style={{
-        borderRadius: '12px',
-        padding: compact ? '8px 10px' : '10px 14px',
-        minWidth: compact ? '138px' : '168px',
         border: isActive
           ? '1.5px solid #e5be53'
           : isMe
             ? '1px solid rgba(229, 190, 83, 0.45)'
             : '1px solid rgba(212, 175, 55, 0.22)',
-        transition: 'all 180ms ease',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', marginBottom: '4px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', marginBottom: '2px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px', minWidth: 0 }}>
           {player.isBot ? (
-            <Bot size={14} color="#cbbba0" />
+            <Bot size={13} color="#cbbba0" style={{ flexShrink: 0 }} />
           ) : (
-            <User size={14} color={isMe ? '#e5be53' : '#cbbba0'} />
+            <User size={13} color={isMe ? '#e5be53' : '#cbbba0'} style={{ flexShrink: 0 }} />
           )}
           <span
             style={{
               fontWeight: 700,
-              fontSize: '0.85rem',
+              fontSize: '0.8rem',
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -146,18 +142,18 @@ const SeatBadge: React.FC<{
             {player.name}
           </span>
           {isHost && (
-            <span title="Host" style={{ display: 'inline-flex' }}>
-              <Crown size={12} color="#e5be53" />
+            <span title="Host" style={{ display: 'inline-flex', flexShrink: 0 }}>
+              <Crown size={11} color="#e5be53" />
             </span>
           )}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
           {isDealer && (
             <span
               title="Dealer"
               style={{
-                fontSize: '0.65rem',
+                fontSize: '0.62rem',
                 fontWeight: 800,
                 padding: '1px 5px',
                 borderRadius: '999px',
@@ -171,24 +167,24 @@ const SeatBadge: React.FC<{
           )}
           {!player.isBot && !player.connected && (
             <span title="Disconnected" style={{ display: 'inline-flex' }}>
-              <WifiOff size={12} color="#f87171" />
+              <WifiOff size={11} color="#f87171" />
             </span>
           )}
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '0.76rem' }}>
-        <span style={{ color: '#cbbba0' }}>
-          Score:{' '}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', fontSize: '0.73rem' }}>
+        <span style={{ color: '#cbbba0', whiteSpace: 'nowrap' }}>
           <strong style={{ color: player.totalScore >= 0 ? '#faf5e8' : '#fca5a5' }}>
             {player.totalScore}
-          </strong>
+          </strong>{' '}
+          pts
         </span>
 
         {player.bid !== null ? (
           <span
             style={{
-              padding: '2px 7px',
+              padding: '1px 6px',
               borderRadius: '999px',
               fontWeight: 700,
               background: metBid ? 'rgba(22, 163, 74, 0.25)' : 'rgba(229, 190, 83, 0.14)',
@@ -196,13 +192,14 @@ const SeatBadge: React.FC<{
               border: metBid
                 ? '1px solid rgba(74, 222, 128, 0.45)'
                 : '1px solid rgba(229, 190, 83, 0.35)',
+              whiteSpace: 'nowrap',
             }}
           >
             {player.tricksWon}/{player.bid}
           </span>
         ) : (
-          <span style={{ color: '#9c8b70', fontSize: '0.73rem' }}>
-            {player.handCount > 0 ? `${player.handCount} cards` : 'Ready'}
+          <span style={{ color: '#9c8b70', fontSize: '0.7rem', whiteSpace: 'nowrap' }}>
+            {player.handCount > 0 ? `${player.handCount}c` : 'Ready'}
           </span>
         )}
       </div>
@@ -273,38 +270,16 @@ export const GameTable: React.FC<GameTableProps> = ({
   const isHost = game.mySeatIndex === game.hostSeatIndex;
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        padding: '10px 14px 14px',
-        gap: '10px',
-        maxWidth: '1240px',
-        margin: '0 auto',
-      }}
-    >
+    <div className="game-shell">
       {/* Top Wooden & Brass HUD */}
-      <header
-        className="neon-panel"
-        style={{
-          borderRadius: '14px',
-          padding: '10px 16px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '10px',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <header className="neon-panel top-hud">
+        <div className="hud-brand">
           <span
             className="font-display"
             style={{
               fontWeight: 800,
-              fontSize: '1.15rem',
-              letterSpacing: '0.12em',
+              fontSize: '1.05rem',
+              letterSpacing: '0.1em',
               color: '#f6df96',
             }}
           >
@@ -318,23 +293,23 @@ export const GameTable: React.FC<GameTableProps> = ({
               onClick={handleCopyInvite}
               style={{
                 padding: '4px 10px',
-                fontSize: '0.78rem',
+                fontSize: '0.76rem',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '6px',
+                gap: '5px',
                 borderColor: 'rgba(229, 190, 83, 0.45)',
               }}
               title="Copy shareable invite link"
             >
               <Wifi size={13} color="#e5be53" />
-              Room: <strong style={{ letterSpacing: '0.08em' }}>{game.roomCode}</strong>
+              <strong style={{ letterSpacing: '0.08em' }}>{game.roomCode}</strong>
               {copiedCode ? <Check size={13} color="#86efac" /> : <Copy size={13} />}
             </button>
           ) : (
             <span
               style={{
-                fontSize: '0.78rem',
-                padding: '4px 10px',
+                fontSize: '0.74rem',
+                padding: '3px 9px',
                 borderRadius: '999px',
                 background: 'rgba(17, 88, 52, 0.6)',
                 border: '1px solid rgba(212, 175, 55, 0.35)',
@@ -342,16 +317,16 @@ export const GameTable: React.FC<GameTableProps> = ({
                 fontWeight: 600,
               }}
             >
-              Solo vs Bots
+              Solo
             </span>
           )}
         </div>
 
         {/* Round & Trick Status */}
         {game.phase !== 'lobby' && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '0.85rem' }}>
+          <div className="hud-status" style={{ fontSize: '0.84rem' }}>
             <span>
-              Round <strong style={{ color: '#f6df96' }}>{game.roundNumber}</strong>
+              R<strong style={{ color: '#f6df96' }}>{game.roundNumber}</strong>
             </span>
             <span style={{ color: '#78664e' }}>•</span>
             <span>
@@ -365,7 +340,7 @@ export const GameTable: React.FC<GameTableProps> = ({
         )}
 
         {/* Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div className="hud-actions">
           <button
             type="button"
             className="btn-ghost"
@@ -382,8 +357,10 @@ export const GameTable: React.FC<GameTableProps> = ({
               className="btn-ghost"
               onClick={onOpenScoreboard}
               style={{ padding: '7px 12px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem' }}
+              title="Scoreboard"
             >
-              <Trophy size={15} color="#e5be53" /> Scores
+              <Trophy size={15} color="#e5be53" />
+              <span className="hud-btn-label">Scores</span>
             </button>
           )}
 
@@ -392,8 +369,10 @@ export const GameTable: React.FC<GameTableProps> = ({
             className="btn-ghost"
             onClick={onOpenRules}
             style={{ padding: '7px 12px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem' }}
+            title="Official Rules"
           >
-            <BookOpen size={15} color="#e5be53" /> Rules
+            <BookOpen size={15} color="#e5be53" />
+            <span className="hud-btn-label">Rules</span>
           </button>
 
           {game.mode === 'online' && onSendChat && (
@@ -402,6 +381,7 @@ export const GameTable: React.FC<GameTableProps> = ({
               className="btn-ghost"
               onClick={() => setChatOpen((v) => !v)}
               style={{ padding: '7px 10px', display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.82rem' }}
+              title="Table Chat"
             >
               <MessageSquare size={15} color="#e5be53" />
               {chatMessages.length > 0 && <span>{chatMessages.length}</span>}
@@ -425,30 +405,22 @@ export const GameTable: React.FC<GameTableProps> = ({
         <div
           style={{
             alignSelf: 'center',
-            padding: '8px 16px',
+            padding: '6px 14px',
             borderRadius: '10px',
             background: 'rgba(185, 28, 28, 0.25)',
             border: '1px solid rgba(248, 113, 113, 0.45)',
             color: '#fecaca',
-            fontSize: '0.86rem',
+            fontSize: '0.82rem',
           }}
         >
           {actionError}
         </div>
       )}
 
-      {/* Main 4-Seat Table Area */}
-      <main
-        style={{
-          flex: 1,
-          display: 'grid',
-          gridTemplateRows: 'auto 1fr auto',
-          gap: '10px',
-          alignItems: 'center',
-        }}
-      >
+      {/* Main 4-Seat Table Stage */}
+      <main className="table-stage">
         {/* North Player */}
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <div className="seat-north">
           <SeatBadge
             player={game.players[northSeat]}
             isMe={false}
@@ -458,61 +430,40 @@ export const GameTable: React.FC<GameTableProps> = ({
           />
         </div>
 
-        {/* Middle Row: West + Emerald Felt Board + East */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'auto minmax(280px, 650px) auto',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '14px',
-          }}
-        >
-          {/* West Player */}
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <SeatBadge
-              player={game.players[westSeat]}
-              isMe={false}
-              isActive={game.phase !== 'lobby' && game.phase !== 'round_end' && game.phase !== 'game_over' && game.currentTurn === westSeat}
-              isDealer={game.phase !== 'lobby' && game.dealerIndex === westSeat}
-              isHost={game.mode === 'online' && game.hostSeatIndex === westSeat}
-              compact
-            />
-          </div>
+        {/* West Player */}
+        <div className="seat-west">
+          <SeatBadge
+            player={game.players[westSeat]}
+            isMe={false}
+            isActive={game.phase !== 'lobby' && game.phase !== 'round_end' && game.phase !== 'game_over' && game.currentTurn === westSeat}
+            isDealer={game.phase !== 'lobby' && game.dealerIndex === westSeat}
+            isHost={game.mode === 'online' && game.hostSeatIndex === westSeat}
+            compact
+          />
+        </div>
 
-          {/* Center Emerald Felt Table */}
-          <div
-            className="lounge-table"
-            style={{
-              minHeight: '300px',
-              borderRadius: '38px',
-              padding: '22px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              position: 'relative',
-            }}
-          >
+        {/* Center Emerald Felt Table */}
+        <div className="table-center-wrap">
+          <div className="lounge-table">
             {/* ONLINE LOBBY OVERLAY */}
             {game.phase === 'lobby' && (
               <div style={{ width: '100%', maxWidth: '460px', textAlign: 'center', zIndex: 2 }}>
-                <h2 className="font-display" style={{ fontSize: '1.15rem', marginBottom: '6px', color: '#f6df96' }}>
+                <h2 className="font-display" style={{ fontSize: '1.05rem', marginBottom: '4px', color: '#f6df96' }}>
                   4-PLAYER ONLINE TABLE
                 </h2>
-                <p style={{ color: '#d7e7dc', fontSize: '0.86rem', marginBottom: '14px' }}>
+                <p style={{ color: '#d7e7dc', fontSize: '0.82rem', marginBottom: '10px' }}>
                   Room code <strong style={{ color: '#fff', letterSpacing: '0.1em' }}>{game.roomCode}</strong> ({humanSeatedCount}/4 humans seated)
                 </p>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginBottom: '12px' }}>
                   {game.players.map((p) => {
                     const isEmpty = p.id.startsWith('empty-');
                     return (
                       <div
                         key={p.seatIndex}
                         style={{
-                          padding: '9px 12px',
-                          borderRadius: '10px',
+                          padding: '7px 10px',
+                          borderRadius: '9px',
                           background: 'rgba(10, 32, 19, 0.78)',
                           border: isEmpty
                             ? '1px dashed rgba(246, 223, 150, 0.3)'
@@ -522,14 +473,14 @@ export const GameTable: React.FC<GameTableProps> = ({
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
-                          fontSize: '0.82rem',
+                          fontSize: '0.78rem',
                         }}
                       >
                         <span style={{ color: isEmpty ? '#9db8a6' : '#faf5e8', fontWeight: 600 }}>
                           {p.name}
                         </span>
                         {!isEmpty && (
-                          <span style={{ fontSize: '0.72rem', color: p.ready ? '#86efac' : '#f6df96', fontWeight: 700 }}>
+                          <span style={{ fontSize: '0.68rem', color: p.ready ? '#86efac' : '#f6df96', fontWeight: 700 }}>
                             {p.seatIndex === game.hostSeatIndex ? 'HOST' : p.ready ? 'READY' : 'WAIT'}
                           </span>
                         )}
@@ -538,14 +489,14 @@ export const GameTable: React.FC<GameTableProps> = ({
                   })}
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
-                  <button type="button" className="btn-ghost" onClick={handleCopyInvite} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    {copiedCode ? <Check size={15} color="#86efac" /> : <Copy size={15} />}
-                    {copiedCode ? 'Invite Copied!' : 'Copy Invite Link'}
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px' }}>
+                  <button type="button" className="btn-ghost" onClick={handleCopyInvite} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem' }}>
+                    {copiedCode ? <Check size={14} color="#86efac" /> : <Copy size={14} />}
+                    {copiedCode ? 'Copied!' : 'Invite Link'}
                   </button>
 
                   {!isHost && onToggleReady && (
-                    <button type="button" className="btn-neon" onClick={onToggleReady}>
+                    <button type="button" className="btn-neon" onClick={onToggleReady} style={{ fontSize: '0.84rem' }}>
                       {game.players[game.mySeatIndex].ready ? 'Unready' : 'Mark Ready'}
                     </button>
                   )}
@@ -558,15 +509,16 @@ export const GameTable: React.FC<GameTableProps> = ({
                         disabled={humanSeatedCount < 4}
                         onClick={() => onStartOnline(false)}
                         title={humanSeatedCount < 4 ? 'Need 4 human players seated' : 'Start 4-Player Match'}
+                        style={{ fontSize: '0.84rem' }}
                       >
-                        Start 4-Player Match
+                        Start Match
                       </button>
                       {humanSeatedCount < 4 && (
                         <button
                           type="button"
                           className="btn-ghost"
                           onClick={() => onStartOnline(true)}
-                          style={{ borderColor: 'rgba(229, 190, 83, 0.5)', color: '#f6df96' }}
+                          style={{ borderColor: 'rgba(229, 190, 83, 0.5)', color: '#f6df96', fontSize: '0.82rem' }}
                         >
                           Fill Bots &amp; Start
                         </button>
@@ -579,15 +531,15 @@ export const GameTable: React.FC<GameTableProps> = ({
 
             {/* BIDDING PHASE OVERLAY */}
             {game.phase === 'bidding' && (
-              <div style={{ width: '100%', maxWidth: '440px', textAlign: 'center', zIndex: 2 }}>
+              <div style={{ width: '100%', maxWidth: '460px', textAlign: 'center', zIndex: 2 }}>
                 <div
                   style={{
-                    fontSize: '0.75rem',
+                    fontSize: '0.7rem',
                     fontWeight: 700,
                     textTransform: 'uppercase',
                     letterSpacing: '0.12em',
                     color: '#f6df96',
-                    marginBottom: '6px',
+                    marginBottom: '4px',
                   }}
                 >
                   Phase 1 • Open Score Prediction
@@ -595,28 +547,21 @@ export const GameTable: React.FC<GameTableProps> = ({
 
                 {isMyTurn ? (
                   <>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '12px', color: '#fff' }}>
-                      Predict your tricks for Round {game.roundNumber}
+                    <h3 style={{ fontSize: '0.98rem', fontWeight: 700, marginBottom: '8px', color: '#fff' }}>
+                      Predict your tricks for Round {game.roundNumber} (2–13)
                     </h3>
-                    <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(6, 1fr)',
-                        gap: '8px',
-                        marginBottom: '10px',
-                      }}
-                    >
+                    <div className="bid-grid">
                       {Array.from({ length: MAX_BID - MIN_BID + 1 }, (_, i) => MIN_BID + i).map(
                         (num) => (
                           <button
                             key={num}
                             type="button"
-                            className="btn-ghost"
+                            className="btn-ghost bid-btn"
                             onClick={() => onBid(num)}
                             style={{
-                              padding: '10px 0',
+                              padding: '9px 0',
                               fontWeight: 800,
-                              fontSize: '1rem',
+                              fontSize: '0.96rem',
                               borderColor: 'rgba(229, 190, 83, 0.45)',
                               background: 'rgba(19, 12, 8, 0.85)',
                               color: '#f6df96',
@@ -627,17 +572,14 @@ export const GameTable: React.FC<GameTableProps> = ({
                         ),
                       )}
                     </div>
-                    <p style={{ fontSize: '0.78rem', color: '#d7e7dc' }}>
-                      Inspect your cards below before locking your prediction (Min 2, Max 13).
-                    </p>
                   </>
                 ) : (
-                  <div style={{ padding: '18px 10px' }}>
-                    <h3 style={{ fontSize: '1.08rem', fontWeight: 700, marginBottom: '8px' }}>
+                  <div style={{ padding: '12px 8px' }}>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '4px' }}>
                       {game.players[game.currentTurn].name} is predicting...
                     </h3>
-                    <p style={{ fontSize: '0.84rem', color: '#d7e7dc' }}>
-                      All predictions are disclosed to every player before trick 1 begins.
+                    <p style={{ fontSize: '0.8rem', color: '#d7e7dc' }}>
+                      Predictions are disclosed to all players before Trick 1.
                     </p>
                   </div>
                 )}
@@ -646,23 +588,7 @@ export const GameTable: React.FC<GameTableProps> = ({
 
             {/* PLAYING / TRICK END CENTER */}
             {(game.phase === 'playing' || game.phase === 'trick_end') && (
-              <div
-                style={{
-                  width: '100%',
-                  height: '245px',
-                  display: 'grid',
-                  gridTemplateAreas: `
-                    ". north ."
-                    "west center east"
-                    ". south ."
-                  `,
-                  gridTemplateColumns: '1fr auto 1fr',
-                  gridTemplateRows: '1fr auto 1fr',
-                  alignItems: 'center',
-                  justifyItems: 'center',
-                  gap: '6px',
-                }}
-              >
+              <div className="trick-grid">
                 <div style={{ gridArea: 'north' }}>
                   {trickBySeat.get(northSeat) && (
                     <PlayingCard
@@ -685,38 +611,40 @@ export const GameTable: React.FC<GameTableProps> = ({
                   )}
                 </div>
 
-                <div style={{ gridArea: 'center', textAlign: 'center', padding: '0 8px' }}>
+                <div style={{ gridArea: 'center', textAlign: 'center', padding: '0 6px' }}>
                   {game.phase === 'trick_end' && game.lastCompletedTrick ? (
                     <div
                       style={{
-                        padding: '6px 14px',
+                        padding: '4px 10px',
                         borderRadius: '999px',
                         background: 'rgba(20, 12, 8, 0.85)',
                         border: '1px solid rgba(229, 190, 83, 0.7)',
                         color: '#f6df96',
-                        fontSize: '0.78rem',
+                        fontSize: '0.74rem',
                         fontWeight: 700,
+                        whiteSpace: 'nowrap',
                       }}
                     >
-                      {game.players[game.lastCompletedTrick.winnerIndex].name} takes trick!
+                      {game.players[game.lastCompletedTrick.winnerIndex].name} wins!
                     </div>
                   ) : game.currentTrick.length > 0 ? (
                     <div
                       style={{
-                        fontSize: '0.78rem',
+                        fontSize: '0.74rem',
                         color: '#d7e7dc',
                         fontWeight: 600,
                         background: 'rgba(8, 36, 20, 0.65)',
-                        padding: '4px 10px',
+                        padding: '3px 9px',
                         borderRadius: '999px',
                         border: '1px solid rgba(212, 175, 55, 0.25)',
+                        whiteSpace: 'nowrap',
                       }}
                     >
-                      Led: <strong style={{ color: '#f6df96', fontSize: '0.92rem' }}>{SUIT_SYMBOL[game.currentTrick[0].card.suit]}</strong>
+                      Led: <strong style={{ color: '#f6df96', fontSize: '0.86rem' }}>{SUIT_SYMBOL[game.currentTrick[0].card.suit]}</strong>
                     </div>
                   ) : (
-                    <div style={{ fontSize: '0.78rem', color: '#c4dccb', fontWeight: 600 }}>
-                      Lead Trick {game.trickNumber}
+                    <div style={{ fontSize: '0.74rem', color: '#c4dccb', fontWeight: 600 }}>
+                      Trick {game.trickNumber}
                     </div>
                   )}
                 </div>
@@ -745,23 +673,23 @@ export const GameTable: React.FC<GameTableProps> = ({
               </div>
             )}
           </div>
-
-          {/* East Player */}
-          <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
-            <SeatBadge
-              player={game.players[eastSeat]}
-              isMe={false}
-              isActive={game.phase !== 'lobby' && game.phase !== 'round_end' && game.phase !== 'game_over' && game.currentTurn === eastSeat}
-              isDealer={game.phase !== 'lobby' && game.dealerIndex === eastSeat}
-              isHost={game.mode === 'online' && game.hostSeatIndex === eastSeat}
-              compact
-            />
-          </div>
         </div>
 
-        {/* South (You) & Hand */}
-        <section style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
+        {/* East Player */}
+        <div className="seat-east">
+          <SeatBadge
+            player={game.players[eastSeat]}
+            isMe={false}
+            isActive={game.phase !== 'lobby' && game.phase !== 'round_end' && game.phase !== 'game_over' && game.currentTurn === eastSeat}
+            isDealer={game.phase !== 'lobby' && game.dealerIndex === eastSeat}
+            isHost={game.mode === 'online' && game.hostSeatIndex === eastSeat}
+            compact
+          />
+        </div>
+
+        {/* South (You) & Hand along longer horizontal width */}
+        <section className="south-zone">
+          <div className="south-meta">
             <SeatBadge
               player={game.players[southSeat]}
               isMe
@@ -772,16 +700,13 @@ export const GameTable: React.FC<GameTableProps> = ({
 
             {ruleHint && (
               <div
+                className="rule-hint-pill"
                 style={{
-                  padding: '8px 14px',
-                  borderRadius: '10px',
                   background: isMyTurn ? 'rgba(13, 74, 43, 0.85)' : 'rgba(26, 15, 10, 0.82)',
                   border: isMyTurn
                     ? '1px solid rgba(229, 190, 83, 0.55)'
                     : '1px solid rgba(212, 175, 55, 0.22)',
                   color: isMyTurn ? '#f6df96' : '#cbbba0',
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
                 }}
               >
                 {ruleHint}
@@ -849,7 +774,7 @@ export const GameTable: React.FC<GameTableProps> = ({
 
           <div
             style={{
-              height: '150px',
+              height: '140px',
               overflowY: 'auto',
               display: 'flex',
               flexDirection: 'column',

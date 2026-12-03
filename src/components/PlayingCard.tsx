@@ -88,17 +88,8 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
     >
       {/* Top-left corner index */}
       <div style={{ ...cornerStyle, alignSelf: 'flex-start' }}>
-        <span
-          style={{
-            fontSize: compact ? '0.88rem' : '0.98rem',
-            fontWeight: 800,
-            letterSpacing: '-0.04em',
-            fontFamily: 'Georgia, serif',
-          }}
-        >
-          {rankLabel}
-        </span>
-        <span style={{ fontSize: compact ? '0.76rem' : '0.86rem' }}>{meta.symbol}</span>
+        <span className="card-corner-rank">{rankLabel}</span>
+        <span className="card-corner-suit">{meta.symbol}</span>
       </div>
 
       {/* Center pip / court crest */}
@@ -115,17 +106,16 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
       >
         {isAceOfSpades ? (
           <div
+            className="card-center-pip"
             style={{
               display: 'flex',
-              flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              width: compact ? '34px' : '40px',
-              height: compact ? '34px' : '40px',
+              width: compact ? '28px' : '38px',
+              height: compact ? '28px' : '38px',
               borderRadius: '999px',
               border: '1.5px solid #b8942e',
               background: 'radial-gradient(circle, rgba(212,175,55,0.14), transparent)',
-              fontSize: compact ? '1.65rem' : '1.95rem',
             }}
           >
             ♠
@@ -137,7 +127,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: compact ? '3px 7px' : '4px 9px',
+              padding: compact ? '2px 5px' : '3px 8px',
               borderRadius: '5px',
               border: `1px solid ${card.suit === 'hearts' || card.suit === 'diamonds' ? 'rgba(185,28,28,0.3)' : 'rgba(17,24,39,0.25)'}`,
               background: 'rgba(212, 175, 55, 0.08)',
@@ -147,40 +137,25 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
               style={{
                 fontFamily: 'Cinzel, Georgia, serif',
                 fontWeight: 800,
-                fontSize: compact ? '0.95rem' : '1.15rem',
+                fontSize: compact ? '0.78rem' : '1.05rem',
                 lineHeight: 1,
               }}
             >
               {rankLabel}
             </span>
-            <span style={{ fontSize: compact ? '0.8rem' : '0.95rem', marginTop: '1px' }}>
+            <span style={{ fontSize: compact ? '0.68rem' : '0.88rem', marginTop: '1px' }}>
               {meta.symbol}
             </span>
           </div>
         ) : (
-          <span
-            style={{
-              fontSize: compact ? '1.75rem' : '2.1rem',
-            }}
-          >
-            {meta.symbol}
-          </span>
+          <span className="card-center-pip">{meta.symbol}</span>
         )}
       </div>
 
       {/* Bottom-right corner index */}
       <div style={{ ...cornerStyle, alignSelf: 'flex-end', transform: 'rotate(180deg)' }}>
-        <span
-          style={{
-            fontSize: compact ? '0.88rem' : '0.98rem',
-            fontWeight: 800,
-            letterSpacing: '-0.04em',
-            fontFamily: 'Georgia, serif',
-          }}
-        >
-          {rankLabel}
-        </span>
-        <span style={{ fontSize: compact ? '0.76rem' : '0.86rem' }}>{meta.symbol}</span>
+        <span className="card-corner-rank">{rankLabel}</span>
+        <span className="card-corner-suit">{meta.symbol}</span>
       </div>
     </button>
   );

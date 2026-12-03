@@ -21,6 +21,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -75,9 +76,127 @@ body {
     inset 0 1px 0 rgba(246, 223, 150, 0.12);
 }
 
+/* Game Layout Shell */
+.game-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  gap: 10px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.top-hud {
+  border-radius: 14px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.hud-brand,
+.hud-status,
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-btn-label {
+  display: inline;
+}
+
+/* 4-Seat Table Stage */
+.table-stage {
+  flex: 1;
+  display: grid;
+  grid-template-areas:
+    '. north .'
+    'west center east'
+    'south south south';
+  grid-template-columns: auto minmax(280px, 650px) auto;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px 14px;
+  align-items: center;
+  justify-content: center;
+}
+
+.seat-north {
+  grid-area: north;
+  display: flex;
+  justify-content: center;
+}
+
+.seat-west {
+  grid-area: west;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.seat-east {
+  grid-area: east;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.table-center-wrap {
+  grid-area: center;
+  width: 100%;
+}
+
+.south-zone {
+  grid-area: south;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.south-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.seat-badge {
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-width: 168px;
+  transition: all 180ms ease;
+}
+
+.seat-badge.compact {
+  min-width: 142px;
+  padding: 8px 11px;
+}
+
+.rule-hint-pill {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
 /* Traditional Emerald Felt Card Board with Mahogany Rail */
 .lounge-table {
   position: relative;
+  width: 100%;
+  min-height: 295px;
+  border-radius: 38px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   background:
     radial-gradient(ellipse at center, #14693e 0%, #0d4a2b 58%, #072c19 100%);
   border: 10px solid #3a1d10;
@@ -91,10 +210,32 @@ body {
 .lounge-table::before {
   content: '';
   position: absolute;
-  inset: 12px;
+  inset: 10px;
   border-radius: 26px;
   border: 1.5px dashed rgba(246, 223, 150, 0.28);
   pointer-events: none;
+}
+
+.trick-grid {
+  width: 100%;
+  height: 245px;
+  display: grid;
+  grid-template-areas:
+    '. north .'
+    'west center east'
+    '. south .';
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 6px;
+}
+
+.bid-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 /* Traditional Ivory Playing Card */
@@ -166,8 +307,20 @@ body {
     0 0 18px rgba(229, 190, 83, 0.55);
 }
 
+@media (hover: none) {
+  .playing-card.playable {
+    transform: translateY(-6px);
+  }
+  .playing-card.playable:hover {
+    transform: translateY(-6px);
+  }
+  .playing-card.playable:active {
+    transform: translateY(-14px) scale(1.05);
+  }
+}
+
 .playing-card.locked {
-  opacity: 0.48;
+  opacity: 0.46;
   filter: brightness(0.84) saturate(0.75);
   cursor: not-allowed;
 }
@@ -179,6 +332,33 @@ body {
     0 0 24px rgba(229, 190, 83, 0.65),
     0 10px 22px rgba(0, 0, 0, 0.6) !important;
   transform: scale(1.06);
+}
+
+.card-corner-rank {
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-family: Georgia, serif;
+}
+
+.playing-card.compact .card-corner-rank {
+  font-size: 0.88rem;
+}
+
+.card-corner-suit {
+  font-size: 0.86rem;
+}
+
+.playing-card.compact .card-corner-suit {
+  font-size: 0.76rem;
+}
+
+.card-center-pip {
+  font-size: 2.05rem;
+}
+
+.playing-card.compact .card-center-pip {
+  font-size: 1.7rem;
 }
 
 @keyframes cardPopIn {
@@ -215,33 +395,304 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  padding: 18px 12px 6px;
+  padding: 16px 10px 4px;
   overflow-x: auto;
   max-width: 100%;
+  width: 100%;
+  scrollbar-width: none;
+}
+
+.hand-fan::-webkit-scrollbar {
+  display: none;
 }
 
 .hand-fan .playing-card + .playing-card {
-  margin-left: -18px;
+  margin-left: -16px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .hand-fan .playing-card + .playing-card {
     margin-left: -10px;
   }
 }
 
-@media (max-width: 640px) {
+/* =====================================================================
+   PORTRAIT & NARROW SMALL SCREENS (max-width: 760px, portrait)
+   Stacks the 3 opponents cleanly at top so felt uses full phone width
+   ===================================================================== */
+@media (max-width: 760px) and (orientation: portrait) {
+  .game-shell {
+    padding: 8px 8px 10px;
+    gap: 8px;
+  }
+  .top-hud {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .hud-btn-label {
+    display: none;
+  }
+  .hud-status {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 4px;
+    border-top: 1px solid rgba(212, 175, 55, 0.14);
+    font-size: 0.78rem !important;
+  }
+  .table-stage {
+    grid-template-areas:
+      'west north east'
+      'center center center'
+      'south south south';
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+    gap: 8px 6px;
+  }
+  .seat-west,
+  .seat-north,
+  .seat-east {
+    justify-content: stretch;
+    min-width: 0;
+  }
+  .seat-badge,
+  .seat-badge.compact {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 8px;
+    border-radius: 10px;
+  }
   .lounge-table {
+    min-height: 235px;
     border-width: 6px;
+    border-radius: 26px;
+    padding: 12px 10px;
+  }
+  .lounge-table::before {
+    inset: 6px;
+    border-radius: 18px;
+  }
+  .trick-grid {
+    height: 195px;
   }
   .playing-card {
-    width: 62px;
-    height: 92px;
-    padding: 4px 5px;
+    width: 60px;
+    height: 88px;
+    padding: 4px 4px;
     border-radius: 8px;
+  }
+  .playing-card.compact {
+    width: 54px;
+    height: 78px;
+  }
+  .card-corner-rank {
+    font-size: 0.82rem;
+  }
+  .card-corner-suit {
+    font-size: 0.72rem;
+  }
+  .card-center-pip {
+    font-size: 1.55rem;
+  }
+  .hand-fan {
+    justify-content: flex-start;
+    padding: 14px 6px 4px;
   }
   .hand-fan .playing-card + .playing-card {
     margin-left: -24px;
+  }
+  .rule-hint-pill {
+    font-size: 0.78rem;
+    padding: 6px 10px;
+  }
+}
+
+/* =====================================================================
+   HORIZONTAL / LANDSCAPE MOBILE (longer width for user's hand!)
+   Optimizes short landscape phone screens (e.g. 667x375 to 932x430)
+   ===================================================================== */
+@media (max-height: 540px) and (orientation: landscape),
+  (max-width: 960px) and (max-height: 520px) {
+  .game-shell {
+    padding: 4px max(10px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    gap: 4px;
+    max-width: 100%;
+  }
+  .top-hud {
+    padding: 4px 10px;
+    border-radius: 10px;
+    gap: 6px;
+  }
+  .hud-brand {
+    gap: 8px;
+  }
+  .hud-status {
+    font-size: 0.76rem !important;
+    gap: 8px !important;
+  }
+  .hud-actions {
+    gap: 5px;
+  }
+  .hud-btn-label {
+    display: none;
+  }
+  .top-hud .btn-ghost {
+    padding: 4px 8px !important;
+  }
+  .table-stage {
+    grid-template-areas:
+      'west north east'
+      'west center east'
+      'south south south';
+    grid-template-columns: minmax(112px, 145px) minmax(240px, 1fr) minmax(112px, 145px);
+    grid-template-rows: auto 1fr auto;
+    gap: 4px 8px;
+    align-items: center;
+  }
+  .seat-north {
+    justify-content: center;
+  }
+  .seat-west {
+    justify-content: stretch;
+    align-self: center;
+  }
+  .seat-east {
+    justify-content: stretch;
+    align-self: center;
+  }
+  .seat-badge,
+  .seat-badge.compact {
+    min-width: 0;
+    width: 100%;
+    padding: 5px 8px;
+    border-radius: 9px;
+  }
+  .seat-north .seat-badge {
+    width: auto;
+    min-width: 195px;
+    padding: 3px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .lounge-table {
+    min-height: 146px;
+    border-width: 5px;
+    border-radius: 22px;
+    padding: 6px 12px;
+  }
+  .lounge-table::before {
+    inset: 5px;
+    border-radius: 16px;
+  }
+  .trick-grid {
+    height: 138px;
+    gap: 2px 6px;
+  }
+  .bid-grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .bid-btn {
+    padding: 5px 0 !important;
+    font-size: 0.85rem !important;
+  }
+  .south-zone {
+    gap: 3px;
+  }
+  .south-meta {
+    gap: 8px;
+  }
+  .south-meta .seat-badge {
+    width: auto;
+    min-width: 150px;
+    padding: 4px 10px;
+  }
+  .rule-hint-pill {
+    padding: 4px 10px;
+    font-size: 0.74rem;
+  }
+  /* Played cards on the table in landscape */
+  .playing-card.compact {
+    width: 44px;
+    height: 62px;
+    padding: 2px 3px;
+    border-radius: 6px;
+  }
+  .playing-card.compact::after {
+    inset: 2px;
+  }
+  .playing-card.compact .card-corner-rank {
+    font-size: 0.68rem;
+  }
+  .playing-card.compact .card-corner-suit {
+    font-size: 0.6rem;
+  }
+  .playing-card.compact .card-center-pip {
+    font-size: 1.15rem;
+  }
+  /* User's hand spans the full horizontal width of the phone */
+  .hand-fan {
+    justify-content: center;
+    padding: 10px 6px 2px;
+  }
+  .hand-fan .playing-card {
+    width: clamp(46px, 7.2vw, 62px);
+    height: clamp(68px, 17.5vh, 88px);
+    padding: 3px 4px;
+    border-radius: 8px;
+  }
+  .hand-fan .playing-card + .playing-card {
+    margin-left: clamp(-14px, -1.2vw, -4px);
+  }
+  .hand-fan .card-corner-rank {
+    font-size: 0.78rem;
+  }
+  .hand-fan .card-corner-suit {
+    font-size: 0.68rem;
+  }
+  .hand-fan .card-center-pip {
+    font-size: 1.35rem;
+  }
+}
+
+.lobby-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+
+.lobby-panel {
+  border-radius: 22px;
+  padding: 24px;
+  border: 2px solid rgba(212, 175, 55, 0.35);
+}
+
+@media (max-width: 640px) {
+  .lobby-shell {
+    padding: 14px 10px;
+  }
+  .lobby-panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .lobby-shell {
+    padding: 10px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+    justify-content: flex-start;
+  }
+  .lobby-hero {
+    margin-bottom: 12px !important;
+  }
+  .lobby-panel {
+    padding: 14px 16px;
   }
 }
 
